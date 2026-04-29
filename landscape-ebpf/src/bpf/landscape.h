@@ -268,9 +268,10 @@ static __always_inline bool inet6_addr_equal(const union inet6_addr *a, const un
            a->all[3] == b->all[3];
 }
 
-static __always_inline bool ip_addr_equal(const union u_inet_addr *a, const union u_inet_addr *b) {
-    return a->all[0] == b->all[0] && a->all[1] == b->all[1] && a->all[2] == b->all[2] &&
-           a->all[3] == b->all[3];
+static __always_inline bool ip_addr_equal(const void * restrict a, const void * restrict b) {
+    const __be32 * restrict aa = a;
+    const __be32 * restrict bb = b;
+    return aa[0] == bb[0] && aa[1] == bb[1] && aa[2] == bb[2] && aa[3] == bb[3];
 }
 
 #define COPY_ADDR_FROM(t, s) (__builtin_memcpy((t), (s), sizeof(t)))
